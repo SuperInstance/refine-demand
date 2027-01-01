@@ -4,8 +4,7 @@ use crate::sha256::{hex32, sha256};
 use std::fs;
 use std::path::Path;
 
-pub const OBSERVE_SHA256: &str =
-    "02d13650a3bd5393a560970db3747b5033c93e7f68f4d7814ba8eae5650e4008";
+pub const OBSERVE_SHA256: &str = "02d13650a3bd5393a560970db3747b5033c93e7f68f4d7814ba8eae5650e4008";
 pub const OBSERVE_ENV: &str = "HOLO_OBSERVE";
 pub const TAPE_RECORDS: usize = 20736;
 pub const RECORD_BYTES: usize = 40;
@@ -79,9 +78,9 @@ pub fn parse_observe(bytes: &[u8]) -> Result<ObserveTape, DemandError> {
         let o = i * RECORD_BYTES;
         let t = u64::from_le_bytes(bytes[o..o + 8].try_into().unwrap());
         let mut f = [0f64; 4];
-        for k in 0..4 {
+        for (k, slot) in f.iter_mut().enumerate() {
             let b = o + 8 + k * 8;
-            f[k] = f64::from_bits(u64::from_le_bytes(bytes[b..b + 8].try_into().unwrap()));
+            *slot = f64::from_bits(u64::from_le_bytes(bytes[b..b + 8].try_into().unwrap()));
         }
         records.push(ObserveRec {
             t,
