@@ -39,6 +39,10 @@ impl Grid {
         self.cells.len()
     }
 
+    pub fn is_empty(&self) -> bool {
+        self.cells.is_empty()
+    }
+
     pub fn cells(&self) -> &[Cell] {
         &self.cells
     }

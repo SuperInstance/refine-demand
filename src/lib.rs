@@ -26,9 +26,7 @@ mod refine;
 mod sha256;
 mod tape;
 
-pub use demand::{
-    occupancy_boundary_demand, same_index_set, EDGE_RULE, RULE_OCCUPANCY_BOUNDARY_4,
-};
+pub use demand::{occupancy_boundary_demand, same_index_set, EDGE_RULE, RULE_OCCUPANCY_BOUNDARY_4};
 pub use error::DemandError;
 pub use grid::{
     cell_index, coarse_or_factor2, occupy_positions, Cell, Grid, FINE_SIDE, FIXED_SCALE,
@@ -39,8 +37,8 @@ pub use refine::{
 };
 pub use sha256::{hex32, sha256};
 pub use tape::{
-    load_observe, parse_observe, ObserveRec, ObserveTape, OBSERVE_ENV, ENTITIES,
-    OBSERVE_SHA256, RECORD_BYTES, SEEDS, TAPE_RECORDS, TICKS,
+    load_observe, parse_observe, ObserveRec, ObserveTape, ENTITIES, OBSERVE_ENV, OBSERVE_SHA256,
+    RECORD_BYTES, SEEDS, TAPE_RECORDS, TICKS,
 };
 
 #[cfg(test)]

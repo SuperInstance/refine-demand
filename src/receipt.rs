@@ -59,13 +59,8 @@ pub fn receipt_demand(
     grid_side: u32,
     cells: &[u32],
 ) -> Result<DemandReceipt, DemandError> {
-    let canonical = canonical_demand_bytes(
-        tick,
-        RULE_OCCUPANCY_BOUNDARY_4,
-        EDGE_RULE,
-        grid_side,
-        cells,
-    )?;
+    let canonical =
+        canonical_demand_bytes(tick, RULE_OCCUPANCY_BOUNDARY_4, EDGE_RULE, grid_side, cells)?;
     let digest = hex32(&sha256(&canonical));
     Ok(DemandReceipt {
         tick,

@@ -1,4 +1,3 @@
-
 fn holo_observe() -> Option<std::path::PathBuf> {
     std::env::var_os("HOLO_OBSERVE").map(std::path::PathBuf::from)
 }
@@ -10,7 +9,10 @@ use refine_demand::{
 
 #[test]
 fn seed0_tick0_boundary_demand_receipt() {
-    let Some(path) = holo_observe() else { eprintln!("skip: set HOLO_OBSERVE"); return; };
+    let Some(path) = holo_observe() else {
+        eprintln!("skip: set HOLO_OBSERVE");
+        return;
+    };
     let tape = load_observe(&path).expect("observe tape");
     assert_eq!(tape.digest(), OBSERVE_SHA256);
     let fine = tape.fine_grid(0, 0).unwrap();
@@ -38,7 +40,9 @@ fn seed0_tick0_boundary_demand_receipt() {
     // checked against that set. If the tape happens to make them equal, the
     // synthetic grid in the unit tests still shows a difference.
     if !differed {
-        println!("tick0 boundary demand matched occupied cells; synthetic grid covers the difference");
+        println!(
+            "tick0 boundary demand matched occupied cells; synthetic grid covers the difference"
+        );
     } else {
         assert_ne!(demand, occupied);
     }
